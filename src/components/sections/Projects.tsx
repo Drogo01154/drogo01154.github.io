@@ -307,7 +307,7 @@ const projects: ProjectData[] = [
     id: 1,
     title: "Pulbere",
     category: "Uni Group Project",
-    description: "Cross Discipline group project that developed fast paced Telekinesis FPS with Vampiric theming. Personally developed the Main telekinesis mechanic and Highlight selection logic alongside the enemy Artificial intelligence using Unreal's State Trees",
+    description: "Cross Discipline group project that developed fast paced Telekinesis FPS with Vampiric theming. Personally developed the Main telekinesis mechanic and Highlight selection logic alongside the enemy Artificial intelligence using Unreal's State Trees.",
     image: "/Images/Projects/Pulbere.png",
     gif: "/Gifs/Pulbere.gif",   // optional
     techStack: ["Unreal Engine 5", "C++"],

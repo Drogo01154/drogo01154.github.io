@@ -1,7 +1,29 @@
+import { useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { motion } from 'framer-motion';
 import { theme } from '../../styles/theme';
 import { /*FaGithub, FaExternalLinkAlt,*/ FaItchIo, FaYoutube  } from 'react-icons/fa';
+
+type ProjectCategory =
+  | "Personal Project"
+  | "Uni Solo Project"
+  | "Expanded Uni Solo Project"
+  | "Uni Group Project"
+  | "Expanded Uni Group Project"
+  | "Game Jam"
+;
+
+interface ProjectData {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  gif?: string;
+  category: ProjectCategory;
+  techStack: string[];
+  itchUrl?: string;
+  youTubeUrl?: string;
+}
 
 const ProjectsSection = styled.section`
   min-height: 100vh;
@@ -176,54 +198,171 @@ const ProjectLinks = styled.div`
   }
 `;
 
-const projects = [
+const categoryColors: Record<ProjectCategory, string> = {
+  "Personal Project": "#7af6b1",
+  "Uni Solo Project": "#f6b17a",
+  "Expanded Uni Solo Project": "#f6d27a",
+  "Uni Group Project": "#7aa2f6",
+  "Expanded Uni Group Project": "#7ad4f6",
+  "Game Jam": "#b07af6",
+};
+
+const ImageWrapper = styled.div`
+  position: relative;
+`;
+
+const CategoryBadge = styled.span<{ color: string }>`
+  position: absolute;
+  top: ${theme.spacing.sm};
+  left: ${theme.spacing.sm};
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  background: ${props => props.color};
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+`;
+
+const ProjectCardItem = ({
+  project,
+  itemVariants,
+}: {
+  project: ProjectData;
+  itemVariants: any;
+}) => {
+  const [hovered, setHovered] = useState(false);
+
+  // Preload the gif so the first hover doesn't flicker
+  useEffect(() => {
+    if (project.gif) {
+      const img = new Image();
+      img.src = project.gif;
+    }
+  }, [project.gif]);
+
+  const imageUrl = hovered && project.gif ? project.gif : project.image;
+
+  return (
+    <ProjectCard
+      variants={itemVariants}
+      role="listitem"
+      aria-labelledby={`project-title-${project.id}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onClick={() => setHovered(h => !h)} // tap to toggle on touch devices
+    >
+      <ImageWrapper>
+        <ProjectImage
+          imageUrl={imageUrl}
+          role="img"
+          aria-label={`Screenshot of ${project.title}`}
+        />
+  <CategoryBadge color={categoryColors[project.category]}>
+    {project.category}
+  </CategoryBadge>
+</ImageWrapper>
+<ProjectContent>
+  <ProjectTitle id={`project-title-${project.id}`}>{project.title}</ProjectTitle>
+  <ProjectDescription>{project.description}</ProjectDescription>
+        <TechStack role="list" aria-label={`Technologies used in ${project.title}`}>
+          {project.techStack.map((tech) => (
+            <TechTag key={tech} role="listitem">{tech}</TechTag>
+          ))}
+        </TechStack>
+        {(project.youTubeUrl || project.itchUrl) && (
+          <ProjectLinks>
+            <span style={{ width: '100%' }}>Project Links:</span>
+            {project.itchUrl && (
+              <a
+                href={project.itchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.title} Itch.io webpage`}
+              >
+                <FaItchIo aria-hidden="true" />
+                <span className="sr-only">Itch Page</span>
+              </a>
+            )}
+            {project.youTubeUrl && (
+              <a
+                href={project.youTubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.title} Youtube video Link`}
+              >
+                <FaYoutube aria-hidden="true" />
+                <span className="sr-only">Youtube Link</span>
+              </a>
+            )}
+          </ProjectLinks>
+        )}
+      </ProjectContent>
+    </ProjectCard>
+  );
+};
+
+const projects: ProjectData[] = [
   {
     id: 1,
     title: "Pulbere",
-    description: "Worked collaboratively on an First Person Telekinesis shooter designing the core Telekinesis mechanic and AI using Unreals State Trees.",
+    category: "Uni Group Project",
+    description: "Cross Discipline group project that developed fast paced Telekinesis FPS with Vampiric theming. Personally developed the Main telekinesis mechanic and Highlight selection logic alongside the enemy Artificial intelligence using Unreal's State Trees",
     image: "/Images/Projects/Pulbere.png",
+    gif: "/Gifs/Pulbere.gif",   // optional
     techStack: ["Unreal Engine 5", "C++"],
     itchUrl: "https://barely-stable-games.itch.io/pulbere",
   },
    {
     id: 2,
     title: "Space Ship Controller",
-    description: "Developed a custom space ship player controller for Unreal Engine with full degrees of movement.",
+    category: "Uni Solo Project",
+    description: "Custom Space ship controller built in Unreal Engine, Full degrees of movement by storing orientation through Quaternions.",
     image: "/Images/Projects/SpaceShip.png",
+    gif: "/Gifs/SpaceShip.gif",   // optional
     techStack: ["Unreal Engine 5", "C++"],
     youTubeUrl: "https://youtu.be/DbZRahriYhQ",
   },
   {
     id: 3,
     title: "FPS Level Editor",
-    description: "Worked collaboratively on an FPS game working on Playstation 5 hardware by developing a level editor for PC that would allow levels to be created by a user, serialised to a Json file and then playable on PS5 hardware for the collaborative project.",
+    category: "Expanded Uni Group Project",
+    description: "Collaborative FPS game built for Playstation Hardware using university engine, Personally built the IMGui Level editor alongside swet up the animation and AI logic for the Dalek and Weepinfg angel enemies within game, hard coding animation of characters. ",
     image: "/Images/Projects/Editor.png",
+    gif: "/Gifs/EditorDalek.gif",   // optional
     techStack: ["ENTT" , "Nlohmann JSON", "Jolt", "Dear ImGui", "PS5", "C++"],
     youTubeUrl: "https://youtube.com/watch?v=MeHMMtI4-Rg&feature=youtu.be",
   },
   {
     id: 4,
     title: "Modular Shaders",
-    description: "Upadted an existing render to include shadowmapping for directional, point and spot lights, bloom post-processinf and a modular shader system that cleanly seperates the shaders and their data.",
+    category: "Uni Solo Project",
+    description: "Updated an existing render to include shadowmapping for directional, point and spot lights including Percenge Close Filtering, bloom post-processing and a modular shader system that cleanly seperates the shaders and their data.",
     image: "/Images/Projects/ShaderProject.png",
+    gif: "/Gifs/Shaders.gif",   // optional
     techStack: ["DirectX 11", "C++", "HLSL"],
     youTubeUrl: "https://youtu.be/mmCqVFfUS0U",
   },
   {
       id: 5,
       title: "Nimbus Nemesis",
-      description: "Worked Collaboratively on a turn based strategy game developing the ship interior system, enemy AI using A* algorithm and a bunch more.",
+      category: "Uni Group Project",
+      description: "Turn Based Strategy game inspired by FTL and Into The Breach. Personally built the interior systems, AI and Pathfinding logic using A*.",
       image: "/Images/Projects/NimbusNemesis.png",
+      gif: "/Gifs/NimbusNemesis.gif",   // optional
       techStack: ["SFML 2", "C++"],
       youTubeUrl: "https://youtu.be/ftzIIyMgfqk",
     },
   {
       id: 6,
       title: "Clowning Around",
-      description: "Worked Collaboratively during global game jam to make obstacle avoiding 2D game, working heavily on Item system and other bits of project.",
+      category: "Game Jam",
+      description: "Sidescrolling obstacle avoidance game made collaboratively for Global Game Jam, Built the underlying logic for item collection and use.",
       image: "/Images/Projects/ClowningAround.png",
+      gif: "/Gifs/ClowningAround.gif",   // optional
       techStack: ["Unity", "C#"],
-      itchUrl: "https://https://apolllloo.itch.io/clowning-around",
+      itchUrl: "https://apolllloo.itch.io/clowning-around",
     },
 ];
 
@@ -269,79 +408,9 @@ const Projects = () => {
           viewport={{ once: true }}
         >
           <ProjectGrid role="list">
-          {projects.map((project) => (
-            <ProjectCard 
-              key={project.id} 
-              variants={itemVariants}
-              role="listitem"
-              aria-labelledby={`project-title-${project.id}`}
-            >
-              <ProjectImage 
-                imageUrl={project.image} 
-                role="img" 
-                aria-label={`Screenshot of ${project.title}`} 
-              />
-              <ProjectContent>
-                <ProjectTitle id={`project-title-${project.id}`}>{project.title}</ProjectTitle>
-                <ProjectDescription>{project.description}</ProjectDescription>
-                <TechStack role="list" aria-label={`Technologies used in ${project.title}`}>
-                  {project.techStack.map((tech) => (
-                    <TechTag key={tech} role="listitem">{tech}</TechTag>
-                  ))}
-                </TechStack>
-                {(/*project.githubUrl || */project.youTubeUrl || project.itchUrl) && (
-                  <ProjectLinks>
-                    <span style={{ width: '100%' }}>Project Links:</span>
-                     {project.itchUrl && (
-                      <a
-                        href={project.itchUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${project.title} Itch.io webpage`}
-                      >
-                        <FaItchIo aria-hidden="true" />
-                        <span className="sr-only">Itch Page</span>
-                      </a>
-                    )}
-                    {project.youTubeUrl && (
-                      <a
-                        href={project.youTubeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${project.title} Youtube video Link`}
-                      >
-                        <FaYoutube aria-hidden="true" />
-                        <span className="sr-only">Youtube Link</span>
-                      </a>
-                    )}
-                    {/*project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View ${project.title} source code on GitHub`}
-                      >
-                        <FaGithub aria-hidden="true" />
-                        <span className="sr-only">GitHub repository</span>
-                      </a>
-                    )*/}
-                    
-                    {/*project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit ${project.title} live site`}
-                      >
-                        <FaExternalLinkAlt aria-hidden="true" />
-                        <span className="sr-only">Live site</span>
-                      </a>
-                    )*/}
-                  </ProjectLinks>
-                )}
-              </ProjectContent>
-            </ProjectCard>
-          ))}
+            {projects.map((project) => (
+              <ProjectCardItem key={project.id} project={project} itemVariants={itemVariants} />
+            ))}
           </ProjectGrid>
         </motion.div>
       </div>

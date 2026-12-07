@@ -134,7 +134,7 @@ export const Hero = () => {
               Game Developer
             </Subtitle>
             <Description role="paragraph">
-              I'm a gameplay programmer who builds mechanics and tools for games in  Unreal Engine and C++.
+              Gameplay programmer developing mechanics and tools for games in  Unreal Engine and C++.
             </Description>
             <SocialLinks role="list" aria-label="Social media links">
               <a 

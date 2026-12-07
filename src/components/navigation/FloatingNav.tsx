@@ -11,11 +11,11 @@ const NavContainer = styled(motion.nav)`
   z-index: 1000;
   background: ${theme.colors.glass.background}80;
   backdrop-filter: blur(10px);
-  padding: ${theme.spacing.lg};
+  padding: ${theme.spacing.md};
   border-radius: 50px;
   display: flex;
   flex-direction: column;
-  gap: ${theme.spacing.md};
+  gap: ${theme.spacing.sm};
   box-shadow: 
     0 4px 24px rgba(0, 0, 0, 0.1),
     inset 0 0 0 1px rgba(255, 255, 255, 0.1);

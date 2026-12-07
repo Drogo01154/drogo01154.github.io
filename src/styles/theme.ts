@@ -1,30 +1,50 @@
 export const theme = {
   colors: {
-    primary: '#2A2D3E',
-    secondary: '#454964',
-    accent: '#F6B17A',
-    light: '#F6B17A',
-    text: '#ffffff',
-    textLight: '#ffffff',
-    textDark: '#2A2D3E',
+    primary: '#0E2A2B',      // deep ink-teal
+    secondary: '#18403F',    // lifted teal for panels
+    accent: '#E9B44C',       // saffron
+    light: '#F4E3B8',        // pale saffron tint (was identical to accent)
+    highlight: '#E4572E',    // coral, for alerts, hover states, key moments
+    sage: '#9DB8A0',         // soft supporting tone
+    text: '#F3EFE6',         // warm off-white instead of pure white
+    textLight: '#B9C4BC',    // muted body text
+    textDark: '#0E2A2B',
     glass: {
-      background: 'rgba(255, 255, 255, 0.05)',
-      border: 'transparent',
-      card: 'rgba(42, 45, 62, 0.2)',
+      background: 'rgba(243, 239, 230, 0.04)',
+      border: 'rgba(233, 180, 76, 0.18)', // visible hairline, not transparent
+      card: 'rgba(14, 42, 43, 0.6)',
     },
     gradient: {
-      main: 'linear-gradient(135deg, #2A2D3E 0%, #454964 50%, #2A2D3E 100%)',
-      accent: 'linear-gradient(135deg, #F6B17A 0%, #f8c396 100%)',
-      glass: 'linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%)',
+      main: 'radial-gradient(120% 80% at 10% 0%, #1F4B49 0%, #0E2A2B 55%, #081819 100%)',
+      accent: 'linear-gradient(120deg, #E9B44C 0%, #E4572E 100%)',
+      glass: 'linear-gradient(160deg, rgba(243, 239, 230, 0.08) 0%, rgba(243, 239, 230, 0.02) 100%)',
     },
     overlay: {
-      light: 'rgba(255, 255, 255, 0.1)',
-      dark: 'rgba(42, 45, 62, 0.3)',
-    }
+      light: 'rgba(243, 239, 230, 0.08)',
+      dark: 'rgba(8, 24, 25, 0.5)',
+    },
   },
   fonts: {
-    body: "'Inter', sans-serif",
-    heading: "'Poppins', sans-serif",
+    body: "'DM Sans', sans-serif",
+    heading: "'Fraunces', Georgia, serif",
+    mono: "'JetBrains Mono', monospace", // for labels, numbers, tags
+  },
+  radii: {
+    sm: '4px',
+    md: '12px',
+    lg: '28px',
+    blob: '60% 40% 55% 45% / 45% 55% 45% 55%', // organic shape for avatars/images
+  },
+  shadows: {
+    // hard offset shadow gives a tactile, print-like feel
+    card: '6px 6px 0 rgba(233, 180, 76, 0.25)',
+    glow: '0 0 40px rgba(233, 180, 76, 0.25)',
+  },
+    texture: {
+    // subtle film grain overlay; apply to body::before
+    grain: `url("data:image/svg+xml;utf8,${encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(#n)' opacity='.06'/></svg>`
+    )}")`,
   },
   breakpoints: {
     sm: '640px',
@@ -41,6 +61,7 @@ export const theme = {
   },
   transitions: {
     default: '0.3s ease',
+    spring: '0.5s cubic-bezier(0.34, 1.56, 0.64, 1)', // slight overshoot for hovers
   },
 };
 

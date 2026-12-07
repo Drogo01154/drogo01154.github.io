@@ -199,14 +199,13 @@ const ProjectLinks = styled.div`
 `;
 
 const categoryColors: Record<ProjectCategory, string> = {
-  "Personal Project": "#7af6b1",
-  "Uni Solo Project": "#f6b17a",
-  "Expanded Uni Solo Project": "#f6d27a",
-  "Uni Group Project": "#7aa2f6",
-  "Expanded Uni Group Project": "#7ad4f6",
-  "Game Jam": "#b07af6",
+  "Personal Project": "#B4D88B",             // fresh sage-lime
+  "Uni Solo Project": "#E9B44C",             // saffron (theme accent)
+  "Expanded Uni Solo Project": "#F4D58D",    // pale saffron
+  "Uni Group Project": "#6C9FD8",            // dusty blue
+  "Expanded Uni Group Project": "#8FD6D0",   // aqua
+  "Game Jam": "#E4572E",                     // coral (theme highlight)
 };
-
 const ImageWrapper = styled.div`
   position: relative;
 `;
@@ -327,7 +326,7 @@ const projects: ProjectData[] = [
   {
     id: 3,
     title: "FPS Level Editor",
-    category: "Expanded Uni Group Project",
+    category: "Uni Group Project",
     description: "Collaborative FPS game built for Playstation Hardware using university engine, Personally built the IMGui Level editor alongside swet up the animation and AI logic for the Dalek and Weepinfg angel enemies within game, hard coding animation of characters. ",
     image: "/Images/Projects/Editor.png",
     gif: "/Gifs/EditorDalek.gif",   // optional

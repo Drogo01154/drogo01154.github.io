@@ -38,8 +38,14 @@ const NavContainer = styled(motion.nav)`
 `;
 
 const NavDot = styled(motion.button)<{ active: boolean }>`
-  width: 12px;
-  height: 12px;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: ${props => props.active ? theme.colors.accent : 'rgba(255, 255, 255, 0.3)'};
   border: 2px solid ${props => props.active ? theme.colors.accent : 'rgba(255, 255, 255, 0.5)'};
@@ -48,9 +54,11 @@ const NavDot = styled(motion.button)<{ active: boolean }>`
   opacity: ${props => props.active ? 1 : 0.7};
   transition: all ${theme.transitions.default};
 
-  @media (max-width: ${theme.breakpoints.sm}) {
-    width: 14px;
-    height: 14px;
+ @media (max-width: ${theme.breakpoints.sm}) {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
   }
 
   &:hover {

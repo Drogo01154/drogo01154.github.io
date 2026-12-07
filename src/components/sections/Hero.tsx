@@ -60,7 +60,7 @@ const fadeUpKeyframes = keyframes`
 
 const Title = styled.h1`
   animation: ${fadeUpKeyframes} 0.5s ease-out forwards;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(1.5rem, 5vw, 3.5rem);
   margin-bottom: ${theme.spacing.md};
   color: ${theme.colors.light};
   line-height: 1.1;
@@ -128,10 +128,10 @@ export const Hero = () => {
         <HeroContent>
           <div>
             <Title role="heading" aria-level={2}>
-              Hi, I'm James
+              Salutations, my name is James
             </Title>
             <Subtitle role="heading" aria-level={3}>
-              Game Developer
+              I'm an indie games developer
             </Subtitle>
             <Description role="paragraph">
               Gameplay programmer developing mechanics and tools for games in  Unreal Engine and C++.

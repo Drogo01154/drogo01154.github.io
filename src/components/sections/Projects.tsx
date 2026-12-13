@@ -307,7 +307,7 @@ const projects: ProjectData[] = [
     id: 1,
     title: "Pulbere",
     category: "Uni Group Project",
-    description: "Cross Discipline group project that developed fast paced Telekinesis FPS with Vampiric theming. Personally developed the Main telekinesis mechanic and Highlight selection logic alongside the enemy Artificial intelligence using Unreal's State Trees.",
+    description: "Cross-discipline group project that developed a fast-paced telekinesis FPS with vampiric theming. Personally developed the core telekinesis mechanic and highlight selection logic alongside the enemy artificial intelligence using Unreal Engine's State Trees",
     image: "/Images/Projects/Pulbere.png",
     gif: "/Gifs/Pulbere.gif",   // optional
     techStack: ["Unreal Engine 5", "C++"],
@@ -315,9 +315,9 @@ const projects: ProjectData[] = [
   },
    {
     id: 2,
-    title: "Space Ship Controller",
+    title: "Spaceship Controller",
     category: "Uni Solo Project",
-    description: "Custom Space ship controller built in Unreal Engine, Full degrees of movement by storing orientation through Quaternions.",
+    description: "Custom spaceship controller built in Unreal Engine, Unreal Engine, with full freedom of movement achieved by storing orientation through quaternion mathematics.",
     image: "/Images/Projects/SpaceShip.png",
     gif: "/Gifs/SpaceShip.gif",   // optional
     techStack: ["Unreal Engine 5", "C++"],
@@ -327,17 +327,17 @@ const projects: ProjectData[] = [
     id: 3,
     title: "FPS Level Editor",
     category: "Uni Group Project",
-    description: "Collaborative FPS game built for Playstation Hardware using university engine, Personally built the IMGui Level editor alongside swet up the animation and AI logic for the Dalek and Weepinfg angel enemies within game, hard coding animation of characters. ",
+    description: "Collaborative FPS game built for Playtation hadware using university engine. Personally built an ImGui level editor and programmed Dalek and Weeping Angel AI logic and animations.",
     image: "/Images/Projects/Editor.png",
     gif: "/Gifs/EditorDalek.gif",   // optional
-    techStack: ["ENTT" , "Nlohmann JSON", "Jolt", "Dear ImGui", "PS5", "C++"],
+    techStack: ["EnTT" , "nlohmann/json", "Jolt", "Dear ImGui", "PS5", "C++"],
     youTubeUrl: "https://youtube.com/watch?v=MeHMMtI4-Rg&feature=youtu.be",
   },
   {
     id: 4,
     title: "Modular Shaders",
     category: "Uni Solo Project",
-    description: "Updated an existing render to include shadowmapping for directional, point and spot lights including Percenge Close Filtering, bloom post-processing and a modular shader system that cleanly seperates the shaders and their data.",
+    description: "Updated an existing DirectX 11 renderer to support shadow mapping for directional, point and spot lights utilising Percentage-Closer Filtering, bloom post-processing and a modular shader system that cleanly separates the shaders and their data.",
     image: "/Images/Projects/ShaderProject.png",
     gif: "/Gifs/Shaders.gif",   // optional
     techStack: ["DirectX 11", "C++", "HLSL"],
@@ -347,7 +347,7 @@ const projects: ProjectData[] = [
       id: 5,
       title: "Nimbus Nemesis",
       category: "Uni Group Project",
-      description: "Turn Based Strategy game inspired by FTL and Into The Breach. Personally built the interior systems, AI and Pathfinding logic using A*.",
+      description: "Turn-based strategy game inspired by FTL and Into the Breach. Personally built the interior systems, AI and pathfinding logic using A*.",
       image: "/Images/Projects/NimbusNemesis.png",
       gif: "/Gifs/NimbusNemesis.gif",   // optional
       techStack: ["SFML 2", "C++"],
@@ -357,7 +357,7 @@ const projects: ProjectData[] = [
       id: 6,
       title: "Clowning Around",
       category: "Game Jam",
-      description: "Sidescrolling obstacle avoidance game made collaboratively for Global Game Jam, Built the underlying logic for item collection and use.",
+      description: "Side-scrolling obstacle avoidance game made collaboratively for Global Game Jam. Personally developed core item collection and effect logic.",
       image: "/Images/Projects/ClowningAround.png",
       gif: "/Gifs/ClowningAround.gif",   // optional
       techStack: ["Unity", "C#"],
